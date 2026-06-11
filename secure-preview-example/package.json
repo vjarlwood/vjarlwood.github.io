@@ -1,0 +1,18 @@
+{
+  "name": "secure-preview-example",
+  "version": "1.0.0",
+  "description": "Référence sécurisée d'un endpoint Template Preview (anti-SSTI EJS)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": ["ssti", "ejs", "security", "hardening"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.22.2",
+    "mustache": "^4.2.0"
+  }
+}

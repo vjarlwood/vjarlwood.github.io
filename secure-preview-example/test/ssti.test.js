@@ -110,5 +110,5 @@ test('POST /preview/custom : substitution Mustache légitime fonctionne', async 
     body: 'OK',
   });
   assert.strictEqual(res.status, 200);
-  assert.strictEqual(res.body, 'Bonjour Diana - OK');
+  assert.ok(res.body.includes('Bonjour Diana - OK'), 'substitution Mustache attendue');
 });

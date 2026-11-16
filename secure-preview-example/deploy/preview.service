@@ -1,0 +1,38 @@
+# Unit systemd durcie pour lancer l'app en natif (sans Docker).
+# Copie dans /etc/systemd/system/preview.service puis :
+#   sudo systemctl daemon-reload && sudo systemctl enable --now preview
+
+[Unit]
+Description=Secure Template Preview app
+After=network.target
+
+[Service]
+# Compte de service dédié, sans privilège, JAMAIS dans le groupe docker.
+User=appsvc
+Group=appsvc
+WorkingDirectory=/opt/preview
+ExecStart=/usr/bin/node /opt/preview/server.js
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+Restart=on-failure
+
+# Durcissement
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# L'app n'a besoin d'écrire nulle part ; ajoute ReadWritePaths si nécessaire.
+ReadWritePaths=
+
+[Install]
+WantedBy=multi-user.target

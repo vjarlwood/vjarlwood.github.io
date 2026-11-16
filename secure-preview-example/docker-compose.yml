@@ -1,0 +1,28 @@
+# Déploiement durci.
+# - app en user non-root (cf. Dockerfile)
+# - PAS de montage de /var/run/docker.sock (sinon = root sur l'hôte)
+# - réseau interne ; expose seulement via le reverse proxy
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3000"
+    # Lié à loopback de l'hôte : le proxy public parle à 127.0.0.1:3000.
+    ports:
+      - "127.0.0.1:3000:3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:3000/healthz',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
